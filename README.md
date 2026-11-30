@@ -1,8 +1,8 @@
-# Demographic Displacement & Gentrification Early-Warning System
+# Hamilton County Demographic Displacement Early-Warning System
 
 ## [View full interactive report](https://sokar5555.github.io/hamilton-displacement-warning/)
 
-Having lived in Cincinnati my whole life and eventually moving downtown, I’ve watched gentrification happen in real time. I’ve always wanted to understand that process better and see whether the statistical methods I learned in school could actually identify these neighborhoods and estimate their risk. That’s why I built this project.
+I’ve lived in Cincinnati my whole life, and - especially - after moving downtown, I've watched gentrification happen in real time. I built this project to understand that shift and to see if the statistical methods I learned in school can actually flag at-risk neighborhoods. Gentrification is hard to pin down, and many of its identifiers sit outside the available data, so this project focuses solely on one of its core pieces: demographic displacement.
 
 To do that, I used R (tidycensus, sf, spdep) to pull 2010–2014 U.S. Census data and engineer local and spatial-spillover features across all 226 populated Census tracts in Hamilton County. From there, I passed the data into Python via reticulate to train a regularized LightGBM model (LGBMClassifier) and use SHAP to explain what drives each tract's risk score.
 
