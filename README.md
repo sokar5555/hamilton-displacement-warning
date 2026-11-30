@@ -2,7 +2,7 @@
 
 ## [View full interactive report](https://sokar5555.github.io/hamilton-displacement-warning/)
 
-I’ve lived in Cincinnati my whole life, and - especially - after moving downtown, I've watched gentrification happen in real time. I built this project to understand that shift and to see if the statistical methods I learned in school can actually flag at-risk neighborhoods. Gentrification is hard to pin down, and many of its identifiers sit outside the available data, so this project focuses solely on one of its core pieces: demographic displacement.
+I’ve lived in Cincinnati my whole life, and I've seen gentrification happen in many parts of my city in real time over the years. Especially downtown. I built this project to understand that shift and to see if the statistical methods I learned in school can actually flag at-risk neighborhoods. Gentrification is hard to pin down, and many of its identifiers sit outside the available data, so this project focuses solely on one of its core pieces: demographic displacement.
 
 To do that, I used R (tidycensus, sf, spdep) to pull 2010–2014 U.S. Census data and engineer local and spatial-spillover features across all 226 populated Census tracts in Hamilton County. From there, I passed the data into Python via reticulate to train a regularized LightGBM model (LGBMClassifier) and use SHAP to explain what drives each tract's risk score.
 
@@ -106,6 +106,6 @@ If I push this past a single-county prototype, three additions would fix most of
    ```
 4. **Knit the report:**
    ```r
-   rmarkdown::render("hamilton-county-gentrification-early-warning_final.Rmd")
+   rmarkdown::render("hamilton-displacement-warning.Rmd")
    ```
    *ACS data retrieval, 2010→2020 boundary harmonization, spatial feature engineering, 10×5 repeated out-of-fold LightGBM validation, SHAP attribution, and report figures are executed end-to-end when the document is knitted. If multiple Python environments are installed, the target interpreter can be set via `RETICULATE_PYTHON` prior to rendering.*
