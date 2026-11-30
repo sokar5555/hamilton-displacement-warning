@@ -1,6 +1,6 @@
 # Demographic Displacement & Gentrification Early-Warning System
 
-## View full report at: https://sokar5555.github.io/hamilton-county-gentrification-early-warning
+## View full report at: [https://sokar5555.github.io/hamilton-county-gentrification-early-warning](https://sokar5555.github.io/hamilton-displacement-warning/)
 
 Neighborhood gentrification risk is estimated across all **226 populated Census tracts** in Hamilton County, Ohio. Tract-level probabilities are generated using a regularized gradient-boosted decision tree model (`LGBMClassifier`) trained strictly on 2010–2014 baseline demographic, socioeconomic, housing-supply, and spatial-spillover indicators from the U.S. Census Bureau.
 
