@@ -1,10 +1,10 @@
 # Demographic Displacement & Gentrification Early-Warning System
 
-## View full report at: [https://sokar5555.github.io/hamilton-county-gentrification-early-warning](https://sokar5555.github.io/hamilton-displacement-warning/)
+## [View full interactive report](https://sokar5555.github.io/hamilton-displacement-warning/)
 
 Having lived in Cincinnati my whole life and eventually moving downtown, I’ve watched gentrification happen in real time. I’ve always wanted to understand that process better and see whether the statistical methods I learned in school could actually identify these neighborhoods and estimate their risk. That’s why I built this project.
 
-In this project, neighborhood gentrification risk is estimated across all **226 populated Census tracts** in Hamilton County, Ohio. Tract-level probabilities are generated using a regularized gradient-boosted decision tree model (`LGBMClassifier`) trained strictly on 2010–2014 baseline demographic, socioeconomic, housing-supply, and spatial-spillover indicators from the U.S. Census Bureau.
+To do that, I used R (tidycensus, sf, spdep) to pull 2010–2014 U.S. Census data and engineer local and spatial-spillover features across all 226 populated Census tracts in Hamilton County. From there, I passed the data into Python via reticulate to train a regularized LightGBM model (LGBMClassifier) and use SHAP to explain what drives each tract's risk score.
 
 ![Hamilton County Gentrification & Displacement Early-Warning Risk](figures/hamilton_county_risk_map.png)
 
@@ -37,6 +37,7 @@ In this project, neighborhood gentrification risk is estimated across all **226 
   * **Tract 22 (Clifton Heights / CUF, 0.845):** Added the most housing in the top 10 (+149 units / +10.8%) with only a +4.5 pp education shift. The model basically mistook UC student-housing construction for legacy-resident displacement.
   * **Tract 18 (0.846):** Scored near the top despite shrinking (-5.3% units) and losing college-educated share (-5.0 pp). On 2014 baseline numbers alone, dense low-income tracts facing disinvestment look almost identical to tracts about to heat up.
   * **Tract 37 (0.823):** Looks less like a miss and more like a watch-list tract. It had a 91% renter share, a +$450 rent gap compared to its neighbors, and a +8.3 pp education gain that fell just short of the 2022 cutoff.
+    
 ![SHAP Feature Attribution: Hamilton County Displacement Risk](figures/shap_summary.png)
 
 ### Top-10 Highest-Risk Tract Diagnostics
@@ -89,8 +90,8 @@ If I push this past a single-county prototype, three additions would fix most of
 ### Steps
 1. **Clone the repository:**
    ```bash
-   git clone https://github.com/sokar5555/hamilton-county-gentrification-early-warning.git
-   cd hamilton-county-gentrification-early-warning
+   git clone https://github.com/sokar5555/hamilton-displacement-warning.git
+   cd hamilton-displacement-warning
    ```
 2. **Install R and Python dependencies:**
    ```r
