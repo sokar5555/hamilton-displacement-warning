@@ -42,18 +42,20 @@ To do that, I used R (tidycensus, sf, spdep) to pull 2010–2014 U.S. Census dat
 
 ### Top-10 Highest-Risk Tract Diagnostics
 
-| Rank | Tract | Risk | Renter Share | Unit Change | Edu Shift (25+) | Supply Profile | Target |
+| Rank | Tract | Risk | Renter Share | Unit Change | Edu Shift (25+) | Housing Stock Change* | Target |
 | :---: | :--- | :---: | :---: | :---: | :---: | :--- | :---: |
 | 1 | **10** (Over-the-Rhine) | `0.912` | `78.1%` | `+34.0` (`+2.8%`) | `+28.8` pp | Stable Stock | `1` |
-| 2 | **9** (Over-the-Rhine) | `0.883` | `78.1%` | `-76.0` (`-6.7%`) | `+15.2` pp | Stock Contraction (-5%+) | `1` |
+| 2 | **9** (Over-the-Rhine) | `0.883` | `78.1%` | `-76.0` (`-6.7%`) | `+15.2` pp | Stock Contraction (5%+ Decrease) | `1` |
 | 3 | **17** (Over-the-Rhine) | `0.875` | `94.7%` | `+96.0` (`+10.2%`) | `+27.6` pp | Stable Stock | `1` |
 | 4 | **27** | `0.848` | `66.8%` | `+22.0` (`+2.4%`) | `+22.2` pp | Stable Stock | `1` |
-| 5 | **18** | `0.846` | `59.6%` | `-49.1` (`-5.3%`) | `-5.0` pp | Stock Contraction (-5%+) | `0` |
+| 5 | **18** | `0.846` | `59.6%` | `-49.1` (`-5.3%`) | `-5.0` pp | Stock Contraction (5%+ Decrease) | `0` |
 | 6 | **22** (Clifton Heights / CUF) | `0.845` | `68.0%` | `+149.1` (`+10.8%`) | `+4.5` pp | Stable Stock | `0` |
 | 7 | **37** | `0.823` | `91.0%` | `-18.0` (`-1.4%`) | `+8.3` pp | Stable Stock | `0` |
-| 8 | **26** | `0.822` | `87.5%` | `-165.0` (`-10.1%`) | `+18.4` pp | Stock Contraction (-5%+) | `1` |
+| 8 | **26** | `0.822` | `87.5%` | `-165.0` (`-10.1%`) | `+18.4` pp | Stock Contraction (5%+ Decrease) | `1` |
 | 9 | **269** | `0.804` | `77.9%` | `+49.0` (`+3.0%`) | `+18.2` pp | Stable Stock | `1` |
 | 10 | **264** | `0.803` | `85.7%` | `+71.0` (`+5.6%`) | `+26.7` pp | Stable Stock | `1` |
+
+**Cutoffs are asymmetric (-5% contraction, +15% growth): losing 5% of units shows teardowns or disinvestment. Gaining 15% shows genuine building booms beyond routine infill and Census noise. None of the highest-risk tracts had major housing stock growth.*
 
 *Full tract GEOIDs, spatial rent gaps, choropleth map, and code are available in the knitted HTML report.*
 
